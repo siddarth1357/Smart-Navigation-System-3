@@ -7,7 +7,7 @@ import HistoryDrawer from './components/Common/HistoryDrawer';
 import { Activity, BookOpen } from 'lucide-react';
 import './App.css';
 
-const API_URL = 'http://localhost:5002/api/routes';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5002/api/routes';
 
 function App() {
     const [nodes, setNodes] = useState([]);

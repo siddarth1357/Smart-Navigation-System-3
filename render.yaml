@@ -26,4 +26,4 @@ services:
           type: web
           name: smart-navigation-backend
           property: host
-        suffix: /api
+        suffix: /api/routes
