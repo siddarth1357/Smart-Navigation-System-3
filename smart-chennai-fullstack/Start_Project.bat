@@ -34,9 +34,12 @@ echo ✅ Ports cleared.
 echo 📦 Starting Backend Engine (Port 5002)...
 start "SMART-NAV-BACKEND" cmd /k "cd /d %BASE_DIR%backend && echo Starting Backend... && npm run dev"
 
-:: 4. Start Frontend
+:: 4. Wait a bit for backend to start
+timeout /t 3 /nobreak >nul
+
+:: 5. Start Frontend
 echo 🗺️ Starting Frontend Map Interface (Port 3000)...
-start "SMART-NAV-FRONTEND" cmd /k "cd /d %BASE_DIR%frontend && echo Starting Frontend... && npm start"
+start "SMART-NAV-FRONTEND" cmd /k "cd /d %BASE_DIR%frontend && echo Starting Frontend... && npm install && npm start"
 
 echo.
 echo ========================================================

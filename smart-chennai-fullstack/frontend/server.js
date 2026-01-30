@@ -9,10 +9,10 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Proxy API requests to the backend
+// Proxy API requests to the backend on port 5002
 const backendUrl = process.env.BACKEND_URL
     ? (process.env.BACKEND_URL.startsWith('http') ? process.env.BACKEND_URL : `http://${process.env.BACKEND_URL}:10000`)
-    : 'http://localhost:5002';
+    : 'http://localhost:5002';  // Using port 5002 to match your batch file
 
 console.log(`📡 System: Proxying /api to -> ${backendUrl}`);
 
