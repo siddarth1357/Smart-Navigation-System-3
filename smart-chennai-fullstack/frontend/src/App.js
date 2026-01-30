@@ -7,7 +7,8 @@ import HistoryDrawer from './components/Common/HistoryDrawer';
 import { Activity, BookOpen } from 'lucide-react';
 import './App.css';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5002/api/routes';
+const API_URL = process.env.REACT_APP_API_URL || (window.location.hostname === 'localhost' ? 'http://localhost:5002/api/routes' : '/api/routes');
+console.log("🌐 API Base URL configured as:", API_URL);
 
 function App() {
     const [nodes, setNodes] = useState([]);
@@ -108,7 +109,8 @@ function App() {
         const startCoords = { lat: parseFloat(startPoint.lat), lng: parseFloat(startPoint.lon || startPoint.lng) };
         const endCoords = { lat: parseFloat(endPoint.lat), lng: parseFloat(endPoint.lon || endPoint.lng) };
 
-        console.log("🛣️ Starting OSM Calculation...");
+        console.log(`🛣️ Starting OSM Calculation at: ${API_URL}/osm`);
+        console.log("Payload:", { startCoords, endCoords, algorithm, preferences });
 
         try {
             const response = await axios.post(`${API_URL}/osm`, {
