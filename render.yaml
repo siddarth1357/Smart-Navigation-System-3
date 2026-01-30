@@ -14,7 +14,7 @@ services:
         value: production
 
   # Frontend Service
-  - type: static
+  - type: static_site
     name: smart-navigation-frontend
     rootDir: smart-chennai-fullstack/frontend
     buildCommand: npm install && npm run build
