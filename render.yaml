@@ -1,0 +1,28 @@
+services:
+  # Backend Service
+  - type: web
+    name: smart-navigation-backend
+    runtime: node
+    plan: free
+    rootDir: smart-chennai-fullstack/backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: NODE_ENV
+        value: production
+
+  # Frontend Service
+  - type: static
+    name: smart-navigation-frontend
+    rootDir: smart-chennai-fullstack/frontend
+    buildCommand: npm install && npm run build
+    publishDir: build
+    envVars:
+      - key: REACT_APP_API_URL
+        fromService:
+          type: web
+          name: smart-navigation-backend
+          property: host
+        suffix: /api
