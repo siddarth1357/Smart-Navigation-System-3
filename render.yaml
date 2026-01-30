@@ -13,17 +13,17 @@ services:
       - key: NODE_ENV
         value: production
 
-  # Frontend Service (Correctly configured as a Web Service with static environment)
+  # Frontend Service (Now defined as a standard Web Service for better reliability)
   - type: web
     name: smart-navigation-frontend
-    env: static
+    runtime: node
+    plan: free
     rootDir: smart-chennai-fullstack/frontend
     buildCommand: npm install && npm run build
-    staticPublishPath: ./build
+    startCommand: npm start
     envVars:
-      - key: REACT_APP_API_URL
+      - key: BACKEND_URL
         fromService:
           type: web
           name: smart-navigation-backend
           property: host
-        suffix: /api/routes
