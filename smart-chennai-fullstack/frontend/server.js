@@ -10,18 +10,20 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Proxy API requests to the backend
-let backendUrl = process.env.BACKEND_URL || 'http://localhost:5002';
+const backendUrl = process.env.BACKEND_URL
+    ? (process.env.BACKEND_URL.startsWith('http') ? process.env.BACKEND_URL : `http://${process.env.BACKEND_URL}:10000`)
+    : 'http://localhost:5002';
 
-// If only the hostname is provided by Render, add protocol and port
-if (backendUrl && !backendUrl.startsWith('http')) {
-    backendUrl = `http://${backendUrl}:10000`;
-}
-
-console.log(`🌐 Proxy initialized. Route: /api -> ${backendUrl}`);
+console.log(`📡 System: Proxying /api to -> ${backendUrl}`);
 
 app.use('/api', createProxyMiddleware({
     target: backendUrl,
     changeOrigin: true,
+    logLevel: 'debug',
+    onError: (err, req, res) => {
+        console.error('❌ Proxy Error:', err);
+        res.status(500).send('Proxy to backend failed. Backend might be sleeping.');
+    }
 }));
 
 // Serve static files from the React build folder
