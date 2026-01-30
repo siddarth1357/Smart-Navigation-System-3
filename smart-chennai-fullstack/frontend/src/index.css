@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+
+:root {
+  --primary: #007bff;
+  --secondary: #6c757d;
+  --success: #28a745;
+  --info: #17a2b8;
+  --warning: #ffc107;
+  --danger: #dc3545;
+  --light: #f8f9fa;
+  --dark: #343a40;
+  --glass: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --text: #1f2937;
+  --text-muted: #6b7280;
+  --surface-light: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+.App {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+.map-container {
+  flex: 1;
+  position: relative;
+  background: #e0f2fe;
+  /* v23 light blue background */
+}
+
+/* SIDEBAR COMPONENTS v23 Style */
+.btn-primary,
+.btn-warning,
+.btn-secondary,
+.btn-danger {
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  background: #0056b3;
+}
+
+.btn-warning:hover {
+  filter: brightness(0.9);
+}
+
+.btn-secondary:hover {
+  opacity: 0.9;
+}
+
+.sidebar select {
+  height: 42px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 0 10px;
+  margin-bottom: 5px;
+}
+
+/* SYSTEM STATUS v23 Style */
+.system-status {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 15px;
+  border-radius: 8px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #333;
+  z-index: 1000;
+  border: 1px solid #ddd;
+}
+
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  background-color: #00cc66;
+  border-radius: 50%;
+  margin-right: 10px;
+  animation: status-pulse 2s infinite;
+}
+
+@keyframes status-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* FAVORITES v23 Style */
+.favorite-item {
+  background: white;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  border-left: 5px solid #ffa500;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s;
+}
+
+.favorite-item:hover {
+  background: #fff8e1;
+  transform: translateX(5px);
+}
+
+.favorite-item strong {
+  display: block;
+  font-size: 14px;
+}
+
+.favorite-item small {
+  color: #666;
+  font-size: 11px;
+}
+
+/* MAP OVERLAYS */
+.loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 25px 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ENHANCED ROUTE STYLES v23 Style */
+.osm-route-line path {
+  filter: drop-shadow(0 0 5px rgba(255, 51, 51, 0.7));
+  animation: osmGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes osmGlow {
+  from {
+    stroke-opacity: 0.7;
+  }
+
+  to {
+    stroke-opacity: 1;
+  }
+}
+
+.ai-smart-route {
+  filter: drop-shadow(0 0 5px rgba(0, 204, 102, 0.6));
+}
+
+.ai-marker {
+  animation: aiBounce 1.5s infinite;
+}
+
+@keyframes aiBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Leaflet Overrides */
+.leaflet-popup-content-wrapper {
+  border-radius: 8px !important;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Glassmorphism Styles */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-premium {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.suggestion-item:hover {
+  background: rgba(0, 123, 255, 0.1);
+  color: #1e40af;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
