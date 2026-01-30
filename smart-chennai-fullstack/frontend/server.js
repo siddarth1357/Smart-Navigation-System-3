@@ -10,7 +10,14 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 // Proxy API requests to the backend
-const backendUrl = process.env.BACKEND_URL || 'http://localhost:5002';
+let backendUrl = process.env.BACKEND_URL || 'http://localhost:5002';
+
+// If only the hostname is provided by Render, add protocol and port
+if (backendUrl && !backendUrl.startsWith('http')) {
+    backendUrl = `http://${backendUrl}:10000`;
+}
+
+console.log(`🌐 Proxy initialized. Route: /api -> ${backendUrl}`);
 
 app.use('/api', createProxyMiddleware({
     target: backendUrl,
